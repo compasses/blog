@@ -1,0 +1,30 @@
+---
+import type { GetStaticPaths } from 'astro';
+import PostList from '../../components/PostList.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getTags, type Post } from '../../lib/posts';
+import { sitePath } from '../../lib/paths';
+
+export const getStaticPaths = (async () => {
+	return (await getTags()).map(({ name, posts }) => ({
+		params: { tag: name },
+		props: { name, posts },
+	}));
+}) satisfies GetStaticPaths;
+
+interface Props {
+	name: string;
+	posts: Post[];
+}
+
+const { name, posts } = Astro.props;
+---
+
+<BaseLayout title={'标签：' + name} description={'与“' + name + '”相关的文章。'}>
+	<div class="page-heading">
+		<a class="back-link" href={sitePath('tags/')}>← 所有标签</a>
+		<h1>#{name}</h1>
+		<p class="muted">共 {posts.length} 篇文章。</p>
+	</div>
+	<PostList {posts} groupByYear />
+</BaseLayout>

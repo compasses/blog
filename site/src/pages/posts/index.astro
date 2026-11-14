@@ -1,0 +1,15 @@
+---
+import PostList from '../../components/PostList.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPosts } from '../../lib/posts';
+
+const posts = await getPosts();
+---
+
+<BaseLayout title="文章" description="按年份归档的技术笔记与生活记录。">
+	<div class="page-heading">
+		<h1>文章</h1>
+		<p class="muted">技术笔记与生活记录，共 {posts.length} 篇。</p>
+	</div>
+	<PostList {posts} groupByYear />
+</BaseLayout>

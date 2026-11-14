@@ -1,0 +1,28 @@
+---
+import { GITHUB_URL } from '../consts';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { sitePath } from '../lib/paths';
+---
+
+<BaseLayout title="关于" description="关于 compasses 和这个博客。">
+	<div class="page-heading"><h1>关于</h1></div>
+	<div class="prose">
+		<p>你好，我是 compasses。</p>
+		<p>
+			这个博客用来记录技术、工作与生活。文章涉及数据库、存储引擎、系统性能，
+			也有关于职业道路和生活变化的回顾。
+		</p>
+		<p>希望这些记录能帮助我把事情想得更清楚，也能对遇到相似问题的人有所帮助。</p>
+		<h2>从哪里开始</h2>
+		<ul>
+			<li><a href={sitePath('posts/')}>文章归档</a>：按年份浏览所有文章。</li>
+			<li><a href={sitePath('tags/')}>标签</a>：找到感兴趣的主题。</li>
+			<li><a href={sitePath('rss.xml')}>RSS 订阅</a>：在阅读器中关注后续更新。</li>
+		</ul>
+		<h2>其他地方</h2>
+		<p>
+			可以在 <a href={GITHUB_URL}>GitHub</a> 找到我。
+			更早的文章保存在 <a href="https://github.com/compasses/blogFiles/tree/master/content/post">旧博客归档</a>。
+		</p>
+	</div>
+</BaseLayout>

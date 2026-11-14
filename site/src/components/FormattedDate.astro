@@ -1,0 +1,17 @@
+---
+interface Props {
+	date: Date;
+	short?: boolean;
+}
+
+const { date, short = false } = Astro.props;
+const isoDate = date.toISOString().slice(0, 10);
+const formatted = new Intl.DateTimeFormat('zh-CN', {
+	year: short ? undefined : 'numeric',
+	month: 'long',
+	day: 'numeric',
+	timeZone: 'UTC',
+}).format(date);
+---
+
+<time datetime={isoDate}>{formatted}</time>

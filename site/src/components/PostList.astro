@@ -1,0 +1,36 @@
+---
+import FormattedDate from './FormattedDate.astro';
+import type { Post } from '../lib/posts';
+import { postPath } from '../lib/paths';
+
+interface Props {
+	posts: Post[];
+	groupByYear?: boolean;
+	showDescription?: boolean;
+}
+
+const { posts, groupByYear = false, showDescription = false } = Astro.props;
+const groups = new Map<string, Post[]>();
+for (const post of posts) {
+	const year = groupByYear ? String(post.data.pubDate.getUTCFullYear()) : '';
+	groups.set(year, [...(groups.get(year) ?? []), post]);
+}
+---
+
+{posts.length === 0 && <p class="muted">还没有文章。</p>}
+{[...groups].map(([year, entries]) => (
+	<section class="post-group" aria-label={year ? year + ' 年的文章' : '文章列表'}>
+		{year && <h2 class="archive-year">{year}</h2>}
+		<ul class="post-list">
+			{entries.map((post) => (
+				<li>
+					<div class="post-row">
+						<a class="post-title" href={postPath(post.id)}>{post.data.title}</a>
+						<FormattedDate date={post.data.pubDate} short={groupByYear} />
+					</div>
+					{showDescription && <p class="post-description">{post.data.description}</p>}
+				</li>
+			))}
+		</ul>
+	</section>
+))}

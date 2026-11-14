@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getTags } from '../../lib/posts';
+import { tagPath } from '../../lib/paths';
+
+const tags = await getTags();
+---
+
+<BaseLayout title="标签" description="按主题浏览技术笔记与生活记录。">
+	<div class="page-heading">
+		<h1>标签</h1>
+		<p class="muted">按主题浏览文章。</p>
+	</div>
+	<ul class="tag-index">
+		{tags.map(({ name, posts }) => (
+			<li><a href={tagPath(name)}><span>#{name}</span><span class="tag-count">{posts.length}</span></a></li>
+		))}
+	</ul>
+	{tags.length === 0 && <p class="muted">还没有标签。</p>}
+</BaseLayout>

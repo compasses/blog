@@ -1,0 +1,14 @@
+---
+import { GITHUB_URL, SITE_TITLE } from '../consts';
+import { sitePath } from '../lib/paths';
+---
+
+<footer class="site-footer">
+	<div class="footer-inner">
+		<span>© {new Date().getUTCFullYear()} {SITE_TITLE}</span>
+		<div class="footer-links">
+			<a href={sitePath('rss.xml')}>RSS 订阅</a>
+			<a href={GITHUB_URL}>GitHub</a>
+		</div>
+	</div>
+</footer>

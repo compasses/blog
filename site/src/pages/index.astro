@@ -1,0 +1,28 @@
+---
+import PostList from '../components/PostList.astro';
+import { SITE_TITLE } from '../consts';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPosts } from '../lib/posts';
+import { sitePath } from '../lib/paths';
+
+const posts = await getPosts();
+---
+
+<BaseLayout title={SITE_TITLE}>
+	<section class="intro">
+		<h1>你好，我是 compasses。</h1>
+		<p class="intro-lead">记录技术、工作与生活。</p>
+		<p>
+			这里记录我对数据库、系统性能和软件开发的思考，也保存工作与生活中的一些片段。
+			写下来，是为了整理想法，也为了以后还能回头看看。
+		</p>
+		<p><a href={sitePath('about/')}>关于我 →</a></p>
+	</section>
+	<section class="recent-posts" aria-labelledby="recent-title">
+		<div class="section-heading">
+			<h2 id="recent-title">最近的文章</h2>
+			<a href={sitePath('posts/')}>全部文章 →</a>
+		</div>
+		<PostList posts={posts.slice(0, 5)} showDescription />
+	</section>
+</BaseLayout>

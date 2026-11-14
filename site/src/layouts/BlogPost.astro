@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import FormattedDate from '../components/FormattedDate.astro';
+import { sitePath, tagPath } from '../lib/paths';
+import BaseLayout from './BaseLayout.astro';
+
+type Props = CollectionEntry<'blog'>['data'];
+const { title, description, pubDate, updatedDate, heroImage, tags } = Astro.props;
+---
+
+<BaseLayout {title} {description} image={heroImage} article>
+	<article>
+		<header class="article-header">
+			<a class="back-link" href={sitePath('posts/')}>← 所有文章</a>
+			<h1>{title}</h1>
+			<div class="article-date">
+				<FormattedDate date={pubDate} />
+				{updatedDate && <span> · 更新于 <FormattedDate date={updatedDate} /></span>}
+			</div>
+			{tags.length > 0 && (
+				<ul class="article-tags" aria-label="文章标签">
+					{tags.map((tag) => <li><a href={tagPath(tag)}>#{tag}</a></li>)}
+				</ul>
+			)}
+		</header>
+		{heroImage && <Image class="hero-image" src={heroImage} width={1440} alt="" />}
+		<div class="prose">
+			<slot />
+		</div>
+		<div class="article-end">
+			<a href={sitePath('posts/')}>← 返回文章列表</a>
+			<a href={sitePath('rss.xml')}>RSS 订阅</a>
+		</div>
+	</article>
+</BaseLayout>

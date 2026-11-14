@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { sitePath } from '../lib/paths';
+---
+
+<BaseLayout title="页面未找到" noindex>
+	<div class="page-heading">
+		<p class="muted">404</p>
+		<h1>这页不在这里。</h1>
+		<p>链接可能已经改变，你可以回到首页，或从文章列表继续阅读。</p>
+		<p><a href={sitePath()}>返回首页</a> · <a href={sitePath('posts/')}>查看文章</a></p>
+	</div>
+</BaseLayout>
