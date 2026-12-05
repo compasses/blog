@@ -1,0 +1,28 @@
+---
+import { goatCounterEndpoint } from '../lib/analytics.mjs';
+
+interface Props {
+	enabled?: boolean;
+}
+const { enabled = true } = Astro.props;
+const endpoint = goatCounterEndpoint(import.meta.env.PUBLIC_GOATCOUNTER_URL);
+const siteOrigin = Astro.site?.origin;
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+const shouldLoad = Boolean(import.meta.env.PROD && enabled && endpoint && siteOrigin);
+---
+
+{shouldLoad && (
+	<script id="goatcounter-bootstrap" is:inline define:vars={{ endpoint, siteOrigin, basePath }}>
+		// Built previews also use production mode: check the actual browser address.
+		if (
+			window.location.origin === siteOrigin &&
+			(window.location.pathname === basePath || window.location.pathname.startsWith(basePath + '/'))
+		) {
+			const script = document.createElement('script');
+			script.src = 'https://gc.zgo.at/count.js';
+			script.async = true;
+			script.dataset.goatcounter = endpoint;
+			document.head.appendChild(script);
+		}
+	</script>
+)}

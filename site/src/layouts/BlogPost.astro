@@ -5,8 +5,11 @@ import FormattedDate from '../components/FormattedDate.astro';
 import { sitePath, tagPath } from '../lib/paths';
 import BaseLayout from './BaseLayout.astro';
 
-type Props = CollectionEntry<'blog'>['data'];
-const { title, description, pubDate, updatedDate, heroImage, tags } = Astro.props;
+type Props = CollectionEntry<'blog'>['data'] & {
+	wordCount: number;
+	readingMinutes: number;
+};
+const { title, description, pubDate, updatedDate, heroImage, tags, wordCount, readingMinutes } = Astro.props;
 ---
 
 <BaseLayout {title} {description} image={heroImage} article>
@@ -16,7 +19,9 @@ const { title, description, pubDate, updatedDate, heroImage, tags } = Astro.prop
 			<h1>{title}</h1>
 			<div class="article-date">
 				<FormattedDate date={pubDate} />
-				{updatedDate && <span> · 更新于 <FormattedDate date={updatedDate} /></span>}
+				<span class="article-word-count" data-word-count={wordCount} title="中文按字，英文按词；不含代码块和公式">约 {wordCount.toLocaleString('zh-CN')} 字</span>
+				<span class="article-reading-time" data-reading-minutes={readingMinutes}>预计阅读 {readingMinutes} 分钟</span>
+				{updatedDate && <span>更新于 <FormattedDate date={updatedDate} /></span>}
 			</div>
 			{tags.length > 0 && (
 				<ul class="article-tags" aria-label="文章标签">

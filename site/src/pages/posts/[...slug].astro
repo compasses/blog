@@ -12,9 +12,11 @@ export async function getStaticPaths() {
 
 type Props = CollectionEntry<'blog'>;
 const post = Astro.props;
-const { Content } = await render(post);
+const { Content, remarkPluginFrontmatter } = await render(post);
+const wordCount = Number(remarkPluginFrontmatter.wordCount ?? 0);
+const readingMinutes = Number(remarkPluginFrontmatter.readingMinutes ?? 1);
 ---
 
-<BlogPost {...post.data}>
+<BlogPost {...post.data} {wordCount} {readingMinutes}>
 	<Content />
 </BlogPost>

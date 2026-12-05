@@ -11,30 +11,40 @@
 需要 Node.js 22.23.4 或符合 site/package.json 要求的更新版本，当前项目使用 npm。
 
 ~~~bash
-cd site
-npm ci
-npm run dev -- --background
+./preview.sh --open
 ~~~
 
-打开终端显示的地址，通常为 http://localhost:4321/blog/ 。
+脚本会启动或复用后台开发服务，并打开浏览器。首次缺少依赖时会自动运行 npm ci。
+预览地址通常为 http://127.0.0.1:4321/blog/，以脚本输出为准。
+脚本可以从其他目录调用，例如 /你的仓库路径/blog/preview.sh --open。
 
-管理后台开发服务：
+写作时保持浏览器打开。新增、修改或删除 site/src/content/blog/ 下的 Markdown / MDX 文件，
+首页、归档、标签和文章页面会自动更新，无需重新运行脚本。
+如果文章元信息格式有误，浏览器会显示错误；修正并保存后可以继续预览。
+
+管理后台预览服务：
 
 ~~~bash
-npm run astro -- dev status
-npm run astro -- dev logs
-npm run astro -- dev stop
+./preview.sh status
+./preview.sh logs
+./preview.sh stop
+./preview.sh restart --open
 ~~~
+
+logs 会持续显示日志，按 Ctrl+C 退出日志查看。
+关闭终端或浏览器后，后台服务仍会运行；使用 stop 停止它。
+可用 ./preview.sh restart --port 4322 更换端口；重复 start 会复用已运行的服务。
 
 检查并构建正式版本：
 
 ~~~bash
+cd site
 npm run build
 npm run preview
 ~~~
 
 构建会先运行 Astro 类型检查，然后将静态文件输出到 site/dist/。
-预览地址通常为 http://localhost:4321/blog/ ，端口以终端输出为准。
+此命令用于查看已构建的正式版本。写作时使用 ./preview.sh，保存后会自动更新。
 
 ## 写文章
 
@@ -66,6 +76,11 @@ https://compasses.github.io/blog/posts/database-notes/ 。
 
 标签可以使用中文；同一篇文章中的重复标签只计一次，标签不能包含斜线。
 日期按 UTC 日历日显示，以避免本地和 CI 构建时发生日期偏移。
+文章日期旁会自动显示字数和预计阅读时间。中文按字符计数，英文单词和数字按词计数；
+代码块、数学公式、图片的替代文字（alt）及链接地址不计入，正文中的链接文字和行内代码会计入。
+阅读时间按每分钟 300 字估算，至少显示 1 分钟。
+保存文章后会自动重新计算，无需手动填写 frontmatter。
+计数逻辑和阅读速度位于 site/src/plugins/remark-reading-stats.mjs。
 
 迁入的原有文章：
 
@@ -111,4 +126,21 @@ Markdown 正文里引用时使用 /blog/images/图片文件名；与文章放在
 RSS 地址为 https://compasses.github.io/blog/rss.xml 。
 站点地图地址为 https://compasses.github.io/blog/sitemap-index.xml 。
 
-当前发布使用 GitHub 提供的网址。浏览量、评论和邮件订阅可在需要时接入外部服务。
+## 后台访问统计
+
+已接入可配置的 GoatCounter 统计脚本。注册 https://www.goatcounter.com/ 后，
+获得你的公开站点地址，例如 https://your-site.goatcounter.com。
+不需要 API 密钥，也不需要在页面上公开显示访问次数。
+
+在 GitHub 仓库 Settings → Secrets and variables → Actions → Variables 中，
+创建名为 PUBLIC_GOATCOUNTER_URL 的仓库变量，值为你的 GoatCounter 站点地址。
+部署工作流会将该变量传给 Astro。配置为空时，网站不加载统计脚本。
+设置变量后，需要重新运行发布工作流或发布新的提交。
+统计数据在你的 GoatCounter 站点后台查看。
+
+本地可复制 site/.env.example 为 site/.env 并填写同名配置，用于检查正式构建。
+开发服务以及本地的正式构建预览都不会向 GoatCounter 发送访问记录；
+只有浏览器访问 astro.config.mjs 中 site 对应的正式地址且路径在 /blog/ 下时才加载统计。
+404 页面也不计入统计。
+
+当前发布使用 GitHub 提供的网址。评论和邮件订阅可在需要时接入外部服务。

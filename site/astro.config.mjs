@@ -1,8 +1,12 @@
 // @ts-check
 
 import mdx from '@astrojs/mdx';
+import { unified } from '@astrojs/markdown-remark';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig, fontProviders } from 'astro/config';
+import rehypeKatex from 'rehype-katex';
+import remarkMath from 'remark-math';
+import remarkReadingStats from './src/plugins/remark-reading-stats.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -10,6 +14,12 @@ export default defineConfig({
 	base: '/blog',
 	output: 'static',
 	trailingSlash: 'always',
+	markdown: {
+		processor: unified({
+			remarkPlugins: [remarkMath, remarkReadingStats],
+			rehypePlugins: [rehypeKatex],
+		}),
+	},
 	integrations: [
 		mdx(),
 		sitemap({ filter: (page) => !/\/404(?:\/|\.html)?$/.test(new URL(page).pathname) }),
