@@ -291,6 +291,8 @@ int sumeven(int *x, int n)
         odd = tmp2 % 2;
         if (odd != 0) goto BB4; else goto BB3;
     BB3:
+        tmp = x + i;
+        tmp2 = *tmp;
         sum = sum + tmp2;
         goto BB4;
     BB4:
