@@ -137,6 +137,16 @@ a:focus-visible, main:focus-visible {
 .prose code { background: var(--surface); padding: .15em .35em; border-radius: 3px; font-size: .88em; }
 .prose pre { overflow-x: auto; padding: 1.2rem; border-radius: 5px; line-height: 1.6; }
 .prose pre code { padding: 0; background: transparent; }
+.prose .graphviz-diagram {
+	display: grid;
+	place-items: center;
+	margin: 1.5rem 0;
+	min-width: 0;
+	padding: 1rem;
+	background: #f7f9ff;
+	overflow-x: auto;
+}
+.prose .graphviz-diagram svg { display: block; max-width: 100%; height: auto; }
 .prose .ast-highlight {
 	display: block;
 	margin: 0 -.35em;
@@ -154,6 +164,8 @@ a:focus-visible, main:focus-visible {
 	margin: 1.5rem 0;
 }
 .prose .code-columns > pre { min-width: 0; margin: 0; }
+.prose .code-columns > .graphviz-diagram { min-width: 0; margin: 0; }
+.prose .code-columns.hir-cfg-columns { grid-template-columns: minmax(0, 1.35fr) minmax(220px, .65fr); }
 .prose .katex-display { margin: 1.5rem 0; padding: .25rem 0; overflow-x: auto; overflow-y: hidden; }
 .prose table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin: 1.5rem 0; }
 .prose th, .prose td { border: 1px solid var(--line); padding: .5rem .8rem; text-align: left; }
@@ -175,7 +187,8 @@ a:focus-visible, main:focus-visible {
 	.intro { margin-bottom: 2.5rem; }
 	.post-row { gap: .35rem; flex-direction: column; }
 	.post-row time { font-size: .8rem; }
-	.prose .code-columns { grid-template-columns: 1fr; }
+	.prose .code-columns,
+	.prose .code-columns.hir-cfg-columns { grid-template-columns: 1fr; }
 	.footer-inner { padding-right: 1.25rem; padding-left: 1.25rem; flex-wrap: wrap; }
 }
 @media (prefers-reduced-motion: reduce) {

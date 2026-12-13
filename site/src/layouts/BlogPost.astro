@@ -39,3 +39,31 @@ const { title, description, pubDate, updatedDate, heroImage, tags, wordCount, re
 		</div>
 	</article>
 </BaseLayout>
+
+<script>
+	const dotBlocks = [...document.querySelectorAll<HTMLPreElement>('.prose pre[data-language="plaintext"]')].filter((pre) =>
+		pre.textContent?.trimStart().startsWith('// graphviz'),
+	);
+
+	if (dotBlocks.length > 0) {
+		const { Graphviz } = await import('@hpcc-js/wasm-graphviz');
+		const graphviz = await Graphviz.load();
+
+		for (const pre of dotBlocks) {
+			const definition = pre.querySelector<HTMLElement>('code')?.textContent?.trim();
+
+			if (!definition) continue;
+
+			try {
+				const diagram = document.createElement('div');
+				diagram.className = 'graphviz-diagram';
+				diagram.setAttribute('role', 'img');
+				diagram.setAttribute('aria-label', '控制流图');
+				diagram.innerHTML = graphviz.dot(definition);
+				pre.replaceWith(diagram);
+			} catch (error) {
+				console.error('Unable to render Graphviz diagram.', error);
+			}
+		}
+	}
+</script>
