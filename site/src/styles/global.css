@@ -170,6 +170,10 @@ a:focus-visible, main:focus-visible {
 .prose table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin: 1.5rem 0; }
 .prose th, .prose td { border: 1px solid var(--line); padding: .5rem .8rem; text-align: left; }
 .prose th { background: var(--surface); }
+.prose .mdf-table th:first-child,
+.prose .mdf-table td:first-child { width: 120px; }
+.prose .lv-table th,
+.prose .lv-table td { white-space: nowrap; }
 .prose hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
 .article-end { border-top: 1px solid var(--line); margin-top: 3rem; padding-top: 1.5rem; display: flex; justify-content: space-between; gap: 1rem; font-size: .9rem; }
 .skip-link { position: absolute; left: 1rem; top: -100px; padding: .5rem 1rem; background: white; z-index: 10; }
